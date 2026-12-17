@@ -44,8 +44,8 @@ pub enum Error {
     CallerNotStreamContract = 4,
 
     // --- Admin rotation ---
-    /// The proposed new admin is the zero address or the contract itself;
-    /// installing either would permanently lock all admin-gated operations.
+    /// The admin address is the zero address or the contract itself; installing
+    /// either would permanently lock all admin-gated operations.
     InvalidNewAdmin = 5,
     /// `accept_admin` was called but no rotation proposal is pending.
     NoPendingAdmin = 6,

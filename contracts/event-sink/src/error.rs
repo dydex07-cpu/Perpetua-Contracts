@@ -46,8 +46,8 @@ pub enum SinkError {
     CallerNotRegisteredEmitter = 4,
     /// `accept_admin` was called but no two-step rotation proposal is pending.
     NoPendingAdmin = 5,
-    /// The proposed new admin is the zero address or the contract itself;
-    /// installing either would permanently lock all admin-gated operations.
+    /// The admin address is the zero address or the contract itself; installing
+    /// either would permanently lock all admin-gated operations.
     InvalidNewAdmin = 6,
 
     // -----------------------------------------------------------------------
@@ -110,9 +110,7 @@ impl SinkError {
             SinkError::Unauthorized => "caller is not the admin",
             SinkError::CallerNotRegisteredEmitter => "caller is not a registered emitter",
             SinkError::NoPendingAdmin => "no admin rotation proposal is pending",
-            SinkError::InvalidNewAdmin => {
-                "proposed admin is the zero address or the contract itself"
-            }
+            SinkError::InvalidNewAdmin => "admin is the zero address or the contract itself",
             SinkError::EmptyTopic => "entry topic must not be empty",
             SinkError::InvalidSourceContract => "source_contract must be a valid non-zero address",
             SinkError::InvalidSequence => "entry sequence must be greater than zero",
